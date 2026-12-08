@@ -1,0 +1,62 @@
+
+
+
+import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
+
+import 'colors.dart';
+
+final themeAppbar=AppBarTheme(
+  centerTitle: true,
+  elevation: 0,
+  // backgroundColor: Colors.white
+  backgroundColor: kPrimary,
+);
+final tabBarTheme=TabBarTheme(
+  // labelPadding: EdgeInsets.all(5),
+  indicatorSize: TabBarIndicatorSize.label,
+  unselectedLabelColor: Colors.black54,
+  labelColor: kPrimary
+  // indicator: BoxDecoration(
+  //   borderRadius: BorderRadius.circular(50),
+  //   color: kPrimary
+  // )
+);
+
+final dividerTheme=DividerThemeData().copyWith(thickness: 1.2,indent: 75);
+ThemeData lightTheme(BuildContext context)=>ThemeData.light().copyWith(
+  primaryColor: kPrimary,
+  scaffoldBackgroundColor: Colors.white,
+  appBarTheme: themeAppbar,
+  tabBarTheme: tabBarTheme,
+  dividerTheme: dividerTheme.copyWith(color: Colors.black12),
+  iconTheme: IconThemeData(color: kIconLight),
+  // textTheme: GoogleFonts.comboTextTheme(Theme.of(context).textTheme)
+  //   .apply(displayColor: Colors.black,),
+  textTheme: GoogleFonts.poppinsTextTheme(Theme.of(context).textTheme).apply(
+    displayColor: Colors.black
+  ),
+  visualDensity: VisualDensity.adaptivePlatformDensity
+);
+
+ThemeData darkTheme(BuildContext context)=>ThemeData.dark().copyWith(
+
+  primaryColor: kPrimary,
+    scaffoldBackgroundColor: Colors.black,
+    appBarTheme: themeAppbar.copyWith(backgroundColor: kAppbarDark),
+    // tabBarTheme: tabBarTheme.copyWith(unselectedLabelColor: Colors.white70),
+    iconTheme: IconThemeData(color: Colors.black),
+    dividerTheme: dividerTheme.copyWith(color: Colors.white54),
+    // textTheme: GoogleFonts.comboTextTheme(Theme.of(context).textTheme)
+    //     .apply(displayColor: Colors.white,),
+    textTheme: GoogleFonts.poppinsTextTheme(Theme.of(context).textTheme).apply(
+        displayColor: Colors.white
+    ),
+    visualDensity: VisualDensity.adaptivePlatformDensity,
+
+
+);
+
+bool isLightTheme(BuildContext context){
+  return MediaQuery.of(context).platformBrightness==Brightness.light;
+}
